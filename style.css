@@ -1,0 +1,694 @@
+/* ===========================
+   IMPORT & RESET
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff6b9d,#ff8fab,#ffc2d1,#ffe5ec);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+position:relative;
+}
+
+/* ===========================
+   BACKGROUND
+=========================== */
+
+.background{
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top,#ffffff33 0%,transparent 60%),
+linear-gradient(-45deg,#ff6b9d,#ff8fab,#ffc2d1,#ffe5ec);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+z-index:-2;
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ===========================
+   OPENING
+=========================== */
+
+#opening{
+
+position:fixed;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+transition:1s;
+
+z-index:999;
+
+}
+
+#opening h2{
+
+margin-top:35px;
+color:#fff;
+font-size:24px;
+font-weight:700;
+text-shadow:0 0 15px white;
+animation:pulse 1.6s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.06);
+}
+
+}
+
+/* ===========================
+   ENVELOPE
+=========================== */
+
+.envelope{
+
+position:relative;
+
+width:270px;
+height:190px;
+
+cursor:pointer;
+
+perspective:1000px;
+
+transition:.5s;
+
+}
+
+.envelope:hover{
+
+transform:scale(1.03);
+
+}
+
+.envelope-back{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+height:135px;
+
+background:#ff7ea8;
+
+border-radius:0 0 18px 18px;
+
+box-shadow:0 25px 50px rgba(0,0,0,.25);
+
+}
+
+.envelope-front{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+height:135px;
+
+background:#ff8fb5;
+
+clip-path:polygon(0 0,100% 0,50% 75%);
+
+z-index:4;
+
+}
+
+.envelope-flap{
+
+position:absolute;
+
+top:0;
+
+width:100%;
+height:100%;
+
+background:#ff99bf;
+
+clip-path:polygon(0 0,100% 0,50% 60%);
+
+transform-origin:top;
+
+transition:1.2s;
+
+z-index:5;
+
+}
+
+.envelope.open .envelope-flap{
+
+transform:rotateX(180deg);
+
+}
+
+.letter{
+
+position:absolute;
+
+left:10%;
+
+top:30px;
+
+width:80%;
+height:120px;
+
+background:white;
+
+border-radius:15px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+transition:1.2s;
+
+box-shadow:0 12px 25px rgba(0,0,0,.2);
+
+z-index:2;
+
+}
+
+.envelope.open .letter{
+
+transform:translateY(-150px);
+
+}
+
+.letter-heart{
+
+font-size:45px;
+animation:heartBeat 1.2s infinite;
+
+}
+
+@keyframes heartBeat{
+
+50%{
+transform:scale(1.2);
+}
+
+  }
+
+/* ===========================
+   MAIN CARD
+=========================== */
+
+#mainCard{
+
+display:none;
+
+width:100%;
+padding:20px;
+
+justify-content:center;
+align-items:center;
+
+animation:fadeIn 1s ease;
+
+}
+
+.card{
+
+width:100%;
+max-width:720px;
+
+padding:35px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.25);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.25),
+0 0 35px rgba(255,255,255,.18);
+
+text-align:center;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(50px) scale(.95);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0) scale(1);
+
+}
+
+}
+
+.card h1{
+
+font-size:42px;
+font-weight:700;
+
+color:#fff;
+
+margin-bottom:25px;
+
+text-shadow:
+0 0 12px rgba(255,255,255,.8);
+
+}
+
+/* ===========================
+   TYPING
+=========================== */
+
+#typingText{
+
+color:#fff;
+
+font-size:20px;
+
+line-height:2;
+
+min-height:280px;
+
+white-space:pre-wrap;
+
+text-shadow:
+0 2px 10px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+#loveBtn{
+
+display:none;
+
+margin-top:25px;
+
+padding:16px 40px;
+
+border:none;
+
+border-radius:999px;
+
+background:#fff;
+
+color:#ff4f87;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:
+0 0 25px rgba(255,255,255,.8);
+
+}
+
+#loveBtn:hover{
+
+transform:translateY(-4px) scale(1.05);
+
+box-shadow:
+0 0 40px rgba(255,255,255,1);
+
+}
+
+#loveBtn:active{
+
+transform:scale(.95);
+
+}
+
+/* ===========================
+   LOVE
+=========================== */
+
+#loveEmoji{
+
+display:none;
+
+margin-top:25px;
+
+font-size:75px;
+
+animation:heartBeat 1s infinite;
+
+}
+
+/* ===========================
+   EFFECT CONTAINERS
+=========================== */
+
+#flowerContainer,
+#confettiContainer,
+#fireworks{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:998;
+
+}
+
+/* ===========================
+   FALLING ITEMS
+=========================== */
+
+.fall{
+
+position:absolute;
+
+top:-50px;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:
+translateY(-50px)
+rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(110vh)
+rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.envelope{
+
+width:220px;
+height:160px;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+.card h1{
+
+font-size:34px;
+
+}
+
+#typingText{
+
+font-size:17px;
+line-height:1.8;
+
+}
+
+#loveBtn{
+
+font-size:16px;
+
+padding:14px 32px;
+
+}
+
+}
+
+/* ===========================
+   GLOW EFFECT
+=========================== */
+
+.envelope::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+top:50%;
+
+width:280px;
+height:280px;
+
+transform:translate(-50%,-50%);
+
+border-radius:50%;
+
+background:radial-gradient(
+rgba(255,255,255,.55),
+transparent 70%
+);
+
+filter:blur(35px);
+
+opacity:.55;
+
+animation:glow 3s ease-in-out infinite;
+
+z-index:-1;
+
+}
+
+@keyframes glow{
+
+0%,100%{
+
+transform:translate(-50%,-50%) scale(1);
+
+opacity:.45;
+
+}
+
+50%{
+
+transform:translate(-50%,-50%) scale(1.18);
+
+opacity:.95;
+
+}
+
+}
+
+/* ===========================
+   FLOATING CARD
+=========================== */
+
+.card{
+
+animation:
+fadeIn .9s ease,
+floating 4s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+/* ===========================
+   GLASS SHINE
+=========================== */
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:-140px;
+left:-80px;
+
+width:160px;
+height:500px;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.35),
+transparent
+);
+
+transform:rotate(25deg);
+
+animation:shine 6s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-180px;
+
+}
+
+100%{
+
+left:850px;
+
+}
+
+}
+
+/* ===========================
+   OPEN TEXT
+=========================== */
+
+#opening h2{
+
+letter-spacing:1px;
+
+animation:
+pulse 1.5s infinite,
+fadeText 2.5s infinite;
+
+}
+
+@keyframes fadeText{
+
+0%,100%{
+
+opacity:1;
+
+}
+
+50%{
+
+opacity:.45;
+
+}
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+width:0;
+
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection{
+
+background:#ff6fa5;
+color:white;
+
+}
+
+/* ===========================
+   SMOOTH
+=========================== */
+
+body,
+button,
+.card,
+.envelope{
+
+transition:.35s;
+
+}
+
+/* ===========================
+   END STYLE.CSS
+=========================== */
